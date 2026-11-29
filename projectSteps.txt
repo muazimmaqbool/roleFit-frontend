@@ -1,3 +1,3 @@
-1->  Project was created using: npm create vite@latest .
+1-> Project was created using: npm create vite@latest .
 
-2-> 
+2-> Do code cleanup and setup 
