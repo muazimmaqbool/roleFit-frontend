@@ -24,4 +24,10 @@
 8-> router setup for /login and /register inside app.routes.jsx
     > router is used inside App.jsx and via RouterProvider
 
-9-> 
+9-> added fields to Login.jsx component
+
+10-> added 'auth.form.scss' file to 'auth' folder it contains styling
+
+11-> added 'styles' folder inside 'auth' and inside it added 'button.scss' file
+        [ contains styling for buttons,
+        -> used inside style.scss file]
