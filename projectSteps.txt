@@ -2,4 +2,10 @@
 
 2-> Do existing code cleanup
 
-3-> 
+3-> Added 'styles.scss' file inside 'src' folder
+    [
+    ->we will be using scss in this project,
+    ->styles.scss files contains boilerplater code,
+    ->this file is used inside 'main.jsx' file]
+
+4-> Installed package: npm i sass then 'scss' will work as expected
