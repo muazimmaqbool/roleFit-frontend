@@ -8,4 +8,6 @@
     ->styles.scss files contains boilerplater code,
     ->this file is used inside 'main.jsx' file]
 
-4-> Installed package: npm i sass then 'scss' will work as expected
+4-> installed package: npm i sass then 'scss' will work as expected
+
+5-> installed react router package: npm i react-router
