@@ -20,3 +20,8 @@
     > add 'auth','ai' folder inside 'features' folder
     > added 'components' and pages' folder inside 'auth'
     > added 'Login.jsx' and "Register.jsx' files inside 'pages']
+
+8-> router setup for /login and /register inside app.routes.jsx
+    > router is used inside App.jsx and via RouterProvider
+
+9-> 
