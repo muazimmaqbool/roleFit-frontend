@@ -17,7 +17,7 @@
 
 7-> we will follow feature based folder structure:
     [added 'features' folder inside 'src'
-    > add 'auth','ai' folder inside 'features' folder
+    > add 'auth','interview' folder inside 'features' folder
     > added 'components' and pages' folder inside 'auth'
     > added 'Login.jsx' and "Register.jsx' files inside 'pages']
 
