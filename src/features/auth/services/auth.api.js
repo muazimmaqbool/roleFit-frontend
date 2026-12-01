@@ -1,9 +1,13 @@
 import axios from "axois";
 
+// axios.create() is used to create a custom Axios instance with predefined configuration.
+// instead of writing the complete URL and configuration every time you make an API request, 
+// you configure them once using axios.create().
 const api = axios.create({
   baseURL: "http://localhost:3000",
   withCredentials: true,
 });
+
 export async function register({ username, email, password }) {
   try {
     const response = await api.post(
