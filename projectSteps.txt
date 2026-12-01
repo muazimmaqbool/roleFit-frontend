@@ -31,3 +31,8 @@
 11-> added 'styles' folder inside 'auth' and inside it added 'button.scss' file
         [ contains styling for buttons,
         -> used inside style.scss file]
+
+12-> added 'services' folder inside 'auth' folder:
+        [it will contains api calls related to auth like login, logout, etc]
+
+13-> installed axois using: npm i axios
