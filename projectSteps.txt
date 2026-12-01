@@ -32,7 +32,8 @@
         [ contains styling for buttons,
         -> used inside style.scss file]
 
-12-> added 'services' folder inside 'auth' folder:
+12-> installed axois using: npm i axios
+
+13-> added 'services' folder inside 'auth' folder:
         [it will contains api calls related to auth like login, logout, etc]
 
-13-> installed axois using: npm i axios
