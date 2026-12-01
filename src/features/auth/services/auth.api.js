@@ -34,6 +34,16 @@ export async function login({ email, password }) {
 
     return response.data;
   } catch (err) {
-    console.log(err);
+    console.log("error while login", err);
+  }
+}
+
+export async function logout() {
+  try {
+    const response = await api.get("/api/auth/logout");
+
+    return response.data;
+  } catch (err) {
+    console.log("error while logout", err);
   }
 }
