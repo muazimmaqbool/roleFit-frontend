@@ -1,18 +1,39 @@
 import axios from "axois";
 
+const api = axios.create({
+  baseURL: "http://localhost:3000",
+  withCredentials: true,
+});
 export async function register({ username, email, password }) {
- try{
-     const response = axios.post("http://localhost:300/api/auth/register", {
-    username,
-    email,
-    password,
-  },{
-    //by default axios doesn't give cookies access to server, so we made withCredentials:true
-    //now server can read and set data in cookies
-    withCredentials:true,
-  });
-  return response.data;
- }catch(err){
-    console.log("error while registering the user:",err)
- }
+  try {
+    const response = await api.post(
+      "/api/auth/register",
+      {
+        username,
+        email,
+        password,
+      },
+      {
+        //by default axios doesn't give cookies access to server, so we made withCredentials:true
+        //now server can read and set data in cookies
+        withCredentials: true,
+      },
+    );
+    return response.data;
+  } catch (err) {
+    console.log("error while registering the user:", err);
+  }
+}
+
+export async function login({ email, password }) {
+  try {
+    const response = await api.post("/api/auth/login", {
+      email,
+      password,
+    });
+
+    return response.data;
+  } catch (err) {
+    console.log(err);
+  }
 }
