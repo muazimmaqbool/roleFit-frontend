@@ -4,7 +4,7 @@ import axios from "axois";
 // instead of writing the complete URL and configuration every time you make an API request, 
 // you configure them once using axios.create().
 const api = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: import.meta.env.VITE_API_URL_LOCAL,
   withCredentials: true,
 });
 
