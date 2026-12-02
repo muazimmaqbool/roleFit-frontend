@@ -11,6 +11,7 @@ export const useAuth = () => {
   const context = useContext(AuthContext);
   const { user, setuser, loading, setloading } = context;
 
+  //used inside Login.jsx function
   const handleLogin = async ({ email, password }) => {
     setloading(true);
     try {
