@@ -37,3 +37,6 @@
 13-> added 'services' folder inside 'auth' folder:
         [it will contains api calls related to auth like login, logout, etc]
 
+14-> added 'auth.context.jsx' file inside 'auth' folder
+        [this file is used to store logged in user data
+        -> and also to show loading state during api calls]
