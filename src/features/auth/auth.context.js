@@ -10,7 +10,7 @@ export const AuthContext=createContext()
 //whole application is wrapped around this AuthProvider, so that we have access to user,setuser,loading,setloading throughout of our app
 //used inside App.jsx
 export const AuthProvider=({children})=>{
-    const [user, setuser] = useState();
+    const [user, setuser] = useState(null);
     const [loading, setloading] = useState(false);
 
     return(
