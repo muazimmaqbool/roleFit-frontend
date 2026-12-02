@@ -1,4 +1,4 @@
-import axios from "axois"
+import axios from "axios"
 
 // axios.create() is used to create a custom Axios instance with predefined configuration.
 // instead of writing the complete URL and configuration every time you make an API request,
