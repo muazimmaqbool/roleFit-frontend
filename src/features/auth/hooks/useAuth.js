@@ -1,6 +1,11 @@
 import { useContext, useEffect } from "react";
-import { AuthContext } from "../auth.context";
+
 import { getMe, login, logout, register } from "../services/auth.api";
+import { AuthContext } from "../auth.context";
+
+//used to manage the api layer and state layer
+//i.e here we will get data from api's which are defined inside auth.api file and put the
+//    response inside context data i.e user definded inside auth.context file
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
