@@ -6,6 +6,8 @@ import { useState,createContext } from "react";
 export const AuthContext=createContext()
 
 // it's basically a context which will give user data to it's child components
+//whole application is wrapped around this AuthProvider, so that we have access to user,setuser,loading,setloading throughout of our app
+//used inside App.jsx
 export const AuthProvider=({children})=>{
     const [user, setuser] = useState();
     const [loading, setloading] = useState(false);
