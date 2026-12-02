@@ -61,3 +61,5 @@ export async function getMe() {
     console.log("error while get-me api", err);
   }
 }
+
+//these all four functions/api calls are used inside useAuth.js hook
