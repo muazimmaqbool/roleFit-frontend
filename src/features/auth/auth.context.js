@@ -3,6 +3,7 @@
 
 import { useState,createContext } from "react";
 
+//used inside useAuth.js
 export const AuthContext=createContext()
 
 // it's basically a context which will give user data to it's child components

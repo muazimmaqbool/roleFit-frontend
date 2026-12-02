@@ -40,3 +40,8 @@
 14-> added 'auth.context.jsx' file inside 'auth' folder
         [this file is used to store logged in user data
         -> and also to show loading state during api calls]
+
+15-> added 'hooks' folder inside 'auth' folder
+
+16-> added 'useAuth.js' file inside 'hooks' folder
+        [this filde will handle connection between state and api]
