@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router";
 import "../auth.form.scss"
+import { useAuth } from "../hooks/useAuth";
 
 //used inside app.routes.jsx file to render the login page when the user navigates to /login route
 const Login = () => {
-  // const { loading, handleLogin } = useAuth()
+  const { loading, handleLogin } = useAuth()
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -12,13 +13,13 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // await handleLogin({email,password})
+    await handleLogin({email,password})
     navigate("/");
   };
 
-  // if(loading){
-  //     return (<main><h1>Loading.......</h1></main>)
-  // }
+  if(loading){
+      return (<main><h1>Loading.......</h1></main>)
+  }
   return (
     <main>
       <div className="form-container">
