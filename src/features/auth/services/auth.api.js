@@ -10,6 +10,8 @@ const api = axios.create({
   //now server can read and set data in cookies
 });
 
+
+//these all four functions/api calls are used inside useAuth.js hook
 export async function register({ username, email, password }) {
   try {
     const response = await api.post("/api/auth/register", {
@@ -56,4 +58,3 @@ export async function getMe() {
   }
 }
 
-//these all four functions/api calls are used inside useAuth.js hook

@@ -25,6 +25,7 @@ export const useAuth = () => {
     }
   };
 
+  //used inside Register.jsx function
   const handleRegister = async ({ username, email, password }) => {
     setloading(true);
     try {
