@@ -27,7 +27,7 @@ const Register = () => {
             <label htmlFor="username">Username</label>
             <input
               onChange={(e) => {
-                setEmail(e.target.value);
+                setusername(e.target.value);
               }}
               type="text"
               id="username"

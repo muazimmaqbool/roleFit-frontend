@@ -30,7 +30,7 @@ export const useAuth = () => {
     setloading(true);
     try {
       const data = await register({ username, email, password });
-      console.log("user registered:", data);
+      // console.log("user registered:", data);
       setuser(data.user);
     } catch (err) {
       console.log("handleRegister error:", err);
