@@ -16,7 +16,7 @@ export const useAuth = () => {
     setloading(true);
     try {
       const data = await login({ email, password });
-      console.log("login data received:", data);
+      // console.log("login data received:", data);
       setuser(data.user);
     } catch (err) {
       console.log("handleLogin error:", err);
@@ -29,7 +29,7 @@ export const useAuth = () => {
     setloading(true);
     try {
       const data = await register({ username, email, password });
-      console.log("register data received:", data);
+      console.log("user registered:", data);
       setuser(data.user);
     } catch (err) {
       console.log("handleRegister error:", err);
@@ -56,7 +56,7 @@ export const useAuth = () => {
       setloading(true);
       try {
         const data = await getMe();
-        console.log("user data received:", data);
+        // console.log("user data received:", data);
         setuser(data.user);
       } catch (err) {
         console.log("handleGetUser error:", err);
