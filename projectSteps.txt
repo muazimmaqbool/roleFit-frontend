@@ -47,4 +47,7 @@
         [this filde will handle connection between state and api]
 
 17-> added "Protected.jsx" file inside 'components' folder of 'auth' folder
-        [used to checked whether the user is logged in or not]
+        [used to checked whether the user is logged in or not,
+        ->the Protected.jsx file will wrap the app
+        ->used inside app.routes.jsx to protected some pages/routes their
+        ]
