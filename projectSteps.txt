@@ -74,5 +74,8 @@
 
 25-> added 'hooks' folder inside 'interview' folder
 
-16-> added 'useInterview.js' file inside 'hooks' folder
+26-> added 'useInterview.js' file inside 'hooks' folder
         [this filde will handle connection between state and api]
+
+27-> added 'Header.jsx' component
+        [used inside App.jsx]

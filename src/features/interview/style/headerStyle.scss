@@ -1,0 +1,214 @@
+
+.app-header {
+  width: 100%;
+  background: #111827;
+  border-bottom: 1px solid #273449;
+  position: relative;
+  z-index: 10;
+
+  .header-container {
+    max-width: 1200px;
+    min-height: 72px;
+    margin: 0 auto;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  // Profile
+  .header-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+
+    .profile-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(129, 140, 248, 0.12);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.2);
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+
+      .profile-label {
+        color: #94a3b8;
+        font-size: 11px;
+      }
+
+      .profile-name {
+        color: #f1f5f9;
+        font-size: 14px;
+        font-weight: 650;
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  // Navigation links
+  .header-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    .header-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+
+      .external-icon {
+        opacity: 0.5;
+      }
+
+      &:hover {
+        background: rgba(129, 140, 248, 0.1);
+        color: #a5b4fc;
+
+        .external-icon {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  // Logout
+  .logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid #374151;
+    border-radius: 9px;
+    background: #1f2937;
+    color: #fca5a5;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+
+    &:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: #ef4444;
+      color: #f87171;
+    }
+  }
+}
+
+// Tablet
+@media (max-width: 768px) {
+  .app-header {
+    .header-container {
+      padding: 12px 20px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .header-profile {
+      flex: 1;
+    }
+
+    .header-links {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      border-top: 1px solid #273449;
+      padding-top: 10px;
+    }
+  }
+}
+
+// Mobile
+@media (max-width: 480px) {
+  .app-header {
+    .header-container {
+      padding: 12px 14px;
+      gap: 12px;
+    }
+
+    .header-profile {
+      gap: 8px;
+
+      .profile-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .profile-info {
+        .profile-name {
+          font-size: 13px;
+          max-width: 115px;
+        }
+      }
+    }
+
+    .logout-btn {
+      padding: 9px 11px;
+      font-size: 12px;
+      gap: 6px;
+    }
+
+    .header-links {
+      justify-content: space-between;
+      gap: 3px;
+      overflow-x: auto;
+
+      .header-link {
+        padding: 8px 5px;
+        gap: 5px;
+        font-size: 11px;
+
+        .external-icon {
+          display: none;
+        }
+
+        svg {
+          width: 15px;
+          height: 15px;
+        }
+      }
+    }
+  }
+}
+
+// Very small devices
+@media (max-width: 340px) {
+  .app-header {
+    .header-links {
+      .header-link {
+        span {
+          display: none;
+        }
+
+        svg {
+          width: 19px;
+          height: 19px;
+        }
+      }
+    }
+  }
+}
