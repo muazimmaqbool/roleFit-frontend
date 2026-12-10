@@ -4,31 +4,35 @@ import { MdWork } from "react-icons/md";
 import { IoPersonSharp } from "react-icons/io5";
 import { FiUploadCloud } from "react-icons/fi";
 import { FaBahai } from "react-icons/fa";
-import {useInterview} from "../hooks/useInterview"
+import { useInterview } from "../hooks/useInterview";
 import { useNavigate } from "react-router";
 const Home = () => {
-  const { loading, generateReport,reports } = useInterview()
+  const { loading, generateReport, reports } = useInterview();
   const [jobDescription, setJobDescription] = useState("");
   const [selfDescription, setSelfDescription] = useState("");
   const resumeInputRef = useRef();
   const navigate = useNavigate();
 
-    const handleGenerateReport = async () => {
-        const resumeFile = resumeInputRef.current.files[ 0 ]
-        const data = await generateReport({resumeFile , jobDescription, selfDescription})
-        navigate(`/interview/${data._id}`)
-        setJobDescription("")
-        setSelfDescription("")
-        resumeInputRef.current.value = null
-    }
+  const handleGenerateReport = async () => {
+    const resumeFile = resumeInputRef.current.files[0];
+    const data = await generateReport({
+      resumeFile,
+      jobDescription,
+      selfDescription,
+    });
+    navigate(`/interview/${data._id}`);
+    setJobDescription("");
+    setSelfDescription("");
+    resumeInputRef.current.value = null;
+  };
 
-    if (loading) {
-        return (
-            <main className='loading-screen'>
-                <h1>Loading your interview plan...</h1>
-            </main>
-        )
-    }
+  if (loading) {
+    return (
+      <main className="loading-screen">
+        <h1>Loading your interview plan...</h1>
+      </main>
+    );
+  }
 
   return (
     <div className="home-page">
@@ -70,7 +74,7 @@ const Home = () => {
           {/* Right Panel - Profile */}
           <div className="panel panel--right">
             <div className="panel__header">
-              <IoPersonSharp fontSize="1.25rem" color="#ff2d78"/>
+              <IoPersonSharp fontSize="1.25rem" color="#ff2d78" />
               <h2>Your Profile</h2>
             </div>
 
@@ -81,7 +85,7 @@ const Home = () => {
                 <span className="badge badge--required">Required</span>
               </label>
               <label className="dropzone" htmlFor="resume">
-                <FiUploadCloud fontSize="2rem" color="#ff2d78"/>
+                <FiUploadCloud fontSize="2rem" color="#ff2d78" />
                 <p className="dropzone__title">
                   Click to upload or drag &amp; drop
                 </p>
@@ -134,11 +138,8 @@ const Home = () => {
           <span className="footer-info">
             AI-Powered Strategy Generation &bull; Approx 30s
           </span>
-          <button
-            onClick={handleGenerateReport}
-            className="generate-btn"
-          >
-            <FaBahai/>
+          <button onClick={handleGenerateReport} className="generate-btn">
+            <FaBahai />
             Generate My Interview Strategy
           </button>
         </div>
@@ -146,19 +147,29 @@ const Home = () => {
 
       {/* Recent Reports List */}
       {reports.length > 0 && (
-                <section className='recent-reports'>
-                    <h2>My Recent Interview Plans</h2>
-                    <ul className='reports-list'>
-                        {reports.map(report => (
-                            <li key={report._id} className='report-item' onClick={() => navigate(`/interview/${report._id}`)}>
-                                <h3>{report.title || 'Untitled Position'}</h3>
-                                <p className='report-meta'>Generated on {new Date(report.createdAt).toLocaleDateString()}</p>
-                                <p className={`match-score ${report.matchScore >= 80 ? 'score--high' : report.matchScore >= 60 ? 'score--mid' : 'score--low'}`}>Match Score: {report.matchScore}%</p>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            )}
+        <section className="recent-reports">
+          <h3>My Recent Interview Plans</h3>
+          <ul className="reports-list">
+            {reports.map((report) => (
+              <li
+                key={report._id}
+                className="report-item"
+                onClick={() => navigate(`/interview/${report._id}`)}
+              >
+                <h3>{report.title || "Untitled Position"}</h3>
+                <p className="report-meta">
+                  Generated on {new Date(report.createdAt).toLocaleDateString()}
+                </p>
+                <p
+                  className={`match-score ${report.matchScore >= 80 ? "score--high" : report.matchScore >= 60 ? "score--mid" : "score--low"}`}
+                >
+                  Match Score: {report.matchScore}%
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 };
