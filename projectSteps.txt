@@ -64,3 +64,15 @@
 
 22-> added 'interview.scss' file inside 'style' folder
         [will conatain styling for Interview.jsx file]
+
+23-> added 'interview.api.js' file inside 'services' folder
+        [contains all api requests related to interview reports]
+
+24-> added 'interview.context.jsx' file inside 'interview' folder
+        [this file is used to store set reports
+        -> and also to show loading state during api calls]
+
+25-> added 'hooks' folder inside 'interview' folder
+
+16-> added 'useInterview.js' file inside 'hooks' folder
+        [this filde will handle connection between state and api]
