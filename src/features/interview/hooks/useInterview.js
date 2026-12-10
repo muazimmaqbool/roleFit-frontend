@@ -66,9 +66,17 @@ export const useInterview=()=>{
         let response = null
         try {
             response = await generateResumePDF({ interviewId })
+            // A Blob (Binary Large Object) represents raw file-like data.
+            // For example, PDFs, images, audio, and other binary files can be represented using Blob.
+            // - [response]: Contains the PDF data. and  - type: Specifies the MIME type of the file.
+            //URL.createObjectURL(): It creates a temporary URL pointing to the Blob stored in browser memory. eg: blob:http://localhost:5173/abc-123-xyz
             const url = window.URL.createObjectURL(new Blob([ response ], { type: "application/pdf" }))
+
+            //creating dynamically html anchor 'a' element, decause we can use an anchor element to trigger a file download programmatically.
+
             const link = document.createElement("a")
             link.href = url
+            // download attribute tells the browser to download the file instead of navigating to it.
             link.setAttribute("download", `resume_${interviewId}.pdf`)
             document.body.appendChild(link)
             link.click()
