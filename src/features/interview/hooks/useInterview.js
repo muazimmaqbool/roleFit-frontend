@@ -14,11 +14,11 @@ export const useInterview=()=>{
 
     const { loading, setLoading, report, setReport, reports, setReports } = context;
 
-    const generateReport=async({resume,jobDescription,selfDescription})=>{
+    const generateReport=async({resumeFile,jobDescription,selfDescription})=>{
         setLoading(true);
         let response=null;
         try{
-            response=await generativeInterviewReport({resume,jobDescription,selfDescription});
+            response=await generativeInterviewReport({resumeFile,jobDescription,selfDescription});
             // console.log("report generated:",response.interviewReport)
             setReport(response.interviewReport)
         }catch (error) {

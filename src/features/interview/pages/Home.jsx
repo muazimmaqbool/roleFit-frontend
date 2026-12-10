@@ -4,11 +4,32 @@ import { MdWork } from "react-icons/md";
 import { IoPersonSharp } from "react-icons/io5";
 import { FiUploadCloud } from "react-icons/fi";
 import { FaBahai } from "react-icons/fa";
+import {useInterview} from "../hooks/useInterview"
+import { useNavigate } from "react-router";
 const Home = () => {
-  // const { loading, generateReport,reports } = useInterview()
+  const { loading, generateReport,reports } = useInterview()
   const [jobDescription, setJobDescription] = useState("");
   const [selfDescription, setSelfDescription] = useState("");
   const resumeInputRef = useRef();
+  const navigate = useNavigate();
+
+    const handleGenerateReport = async () => {
+        const resumeFile = resumeInputRef.current.files[ 0 ]
+        const data = await generateReport({resumeFile , jobDescription, selfDescription})
+        navigate(`/interview/${data._id}`)
+        setJobDescription("")
+        setSelfDescription("")
+        resumeInputRef.current.value = null
+    }
+
+    if (loading) {
+        return (
+            <main className='loading-screen'>
+                <h1>Loading your interview plan...</h1>
+            </main>
+        )
+    }
+
   return (
     <div className="home-page">
       {/* Page Header */}
@@ -114,7 +135,7 @@ const Home = () => {
             AI-Powered Strategy Generation &bull; Approx 30s
           </span>
           <button
-            //onClick={handleGenerateReport}
+            onClick={handleGenerateReport}
             className="generate-btn"
           >
             <FaBahai/>
