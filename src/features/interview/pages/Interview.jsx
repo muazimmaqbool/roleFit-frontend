@@ -97,7 +97,7 @@ const RoadMapDay = ({ day }) => (
 //Used to display the interview report
 const Interview = () => {
   const [activeNav, setActiveNav] = useState("technical");
-  const { report, getReportById, loading } = useInterview();
+  const { report, getReportById, loading,getResumePdf } = useInterview();
   const { interviewId } = useParams();
 
   useEffect(() => {
@@ -139,7 +139,7 @@ const Interview = () => {
             ))}
           </div>
           <button
-            // onClick={() => { getResumePdf(interviewId) }}
+            onClick={() => { getResumePdf(interviewId) }}
             className="button primary-button"
           >
             <svg

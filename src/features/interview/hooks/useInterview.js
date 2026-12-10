@@ -61,15 +61,15 @@ export const useInterview=()=>{
         return response.interviewReports
     }
 
-   const getResumePdf = async (interviewReportId) => {
+   const getResumePdf = async (interviewId) => {
         setLoading(true)
         let response = null
         try {
-            response = await generateResumePDF({ interviewReportId })
+            response = await generateResumePDF({ interviewId })
             const url = window.URL.createObjectURL(new Blob([ response ], { type: "application/pdf" }))
             const link = document.createElement("a")
             link.href = url
-            link.setAttribute("download", `resume_${interviewReportId}.pdf`)
+            link.setAttribute("download", `resume_${interviewId}.pdf`)
             document.body.appendChild(link)
             link.click()
         }
