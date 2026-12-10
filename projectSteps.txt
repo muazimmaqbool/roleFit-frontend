@@ -52,9 +52,9 @@
         ->used inside app.routes.jsx to protected some pages/routes their
         ]
 
-18-> added 'pages' and 'services' folders inside 'interview' folder
+18-> added 'pages', 'style' and 'services' folders inside 'interview' folder
 
 19-> added 'Home.jsx' file inside 'pages' folder
         [this contains ui where user can added: resume, job description, and self description]
 
-20-> 
+20-> added 'home.scss' file inside 'style' folder
