@@ -1,0 +1,28 @@
+import axios from "axios"
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL_LOCAL,
+  withCredentials: true,
+  //by default axios doesn't give cookies access to server, so we made withCredentials:true
+  //now server can read and set data in cookies
+});
+
+//these all functions/api calls are used inside useInterview.js hook
+
+/**
+ * @description Service to generate interview report based on user self description, resume and job description.
+ */
+export async function generativeInterviewReport({resumeFile,selfDescription,jobDescription}){
+      const formData = new FormData()
+    formData.append("jobDescription", jobDescription)
+    formData.append("selfDescription", selfDescription)
+    formData.append("resume", resumeFile)
+
+    const response = await api.post("/api/interview/", formData, {
+        headers: {
+            "Content-Type": "multipart/form-data"
+        }
+    })
+
+    return response.data
+}
