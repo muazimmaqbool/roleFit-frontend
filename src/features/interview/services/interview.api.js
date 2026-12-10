@@ -12,7 +12,7 @@ const api = axios.create({
 /**
  * @description Service to generate interview report based on user self description, resume and job description.
  */
-export async function generativeInterviewReport({resumeFile,selfDescription,jobDescription}){
+export async function generativeInterviewReport({resumeFile,jobDescription,selfDescription}){
       const formData = new FormData()
     formData.append("jobDescription", jobDescription)
     formData.append("selfDescription", selfDescription)
