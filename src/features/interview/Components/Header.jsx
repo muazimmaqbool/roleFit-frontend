@@ -12,8 +12,9 @@ import {
 import { useAuth } from "../../auth/hooks/useAuth";
 
 //called from App.jsx
-const Header = ({ username = "Developer" }) => {
-     const { loading, handleLogout } = useAuth()
+const Header = () => {
+     const { loading, handleLogout,user } = useAuth()
+    //  console.log("user from header.jsx:", user);
      const logoutUserFunction=async (e)=>{
         e.preventDefault();
         await handleLogout();
@@ -32,7 +33,7 @@ const Header = ({ username = "Developer" }) => {
 
           <div className="profile-info">
             <span className="profile-label">Welcome back</span>
-            <span className="profile-name">{username}</span>
+           {user &&  <span className="profile-name">{user?.name || user.username}</span>}
           </div>
         </div>
 
@@ -81,10 +82,10 @@ const Header = ({ username = "Developer" }) => {
         </nav>
 
         {/* Logout */}
-        <button className="logout-btn" onClick={logoutUserFunction} type="button">
+       {user &&  <button className="logout-btn" onClick={logoutUserFunction} type="button">
           <LuLogOut size={17} />
           <span>Logout</span>
-        </button>
+        </button>}
       </div>
     </header>
   );
