@@ -44,6 +44,7 @@ export const useAuth = () => {
     }
   };
 
+  //used inside Header.jsx
   const handleLogout = async () => {
     setloading(true);
     try {

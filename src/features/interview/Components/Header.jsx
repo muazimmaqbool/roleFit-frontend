@@ -9,9 +9,18 @@ import {
   LuMail,
   LuLogOut,
 } from "react-icons/lu";
+import { useAuth } from "../../auth/hooks/useAuth";
 
 //called from App.jsx
-const Header = ({ username = "Developer", onLogout }) => {
+const Header = ({ username = "Developer" }) => {
+     const { loading, handleLogout } = useAuth()
+     const logoutUserFunction=async (e)=>{
+        e.preventDefault();
+        await handleLogout();
+     }
+     if(loading){
+      return (<main><h1>Loading.......</h1></main>)
+  }
   return (
     <header className="app-header">
       <div className="header-container">
@@ -30,7 +39,7 @@ const Header = ({ username = "Developer", onLogout }) => {
         {/* Developer Links */}
         <nav className="header-links">
           <a
-            href="https://www.linkedin.com/in/your-profile"
+            href="https://www.linkedin.com/in/muazim-maqbool/"
             target="_blank"
             rel="noopener noreferrer"
             className="header-link"
@@ -42,7 +51,7 @@ const Header = ({ username = "Developer", onLogout }) => {
           </a>
 
           <a
-            href="https://github.com/your-username"
+            href="https://github.com/muazimmaqbool"
             target="_blank"
             rel="noopener noreferrer"
             className="header-link"
@@ -54,7 +63,7 @@ const Header = ({ username = "Developer", onLogout }) => {
           </a>
 
           <a
-            href="https://yourportfolio.com"
+            href="https://my-portfolio.muazimmaqbool7.workers.dev/"
             target="_blank"
             rel="noopener noreferrer"
             className="header-link"
@@ -65,14 +74,14 @@ const Header = ({ username = "Developer", onLogout }) => {
             <LuExternalLink size={12} className="external-icon" />
           </a>
 
-          <a href="mailto:developer@example.com" className="header-link">
+          <a href="mailto:muazimmaqbool7@gmail.com" className="header-link">
             <LuMail size={17} />
             <span>Contact</span>
           </a>
         </nav>
 
         {/* Logout */}
-        <button className="logout-btn" onClick={onLogout} type="button">
+        <button className="logout-btn" onClick={logoutUserFunction} type="button">
           <LuLogOut size={17} />
           <span>Logout</span>
         </button>
