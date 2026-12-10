@@ -26,3 +26,12 @@ export async function generativeInterviewReport({resumeFile,selfDescription,jobD
 
     return response.data
 }
+
+
+/**
+ * @description Service to get interview report by interviewId.
+ */
+export const  getInterviewReportById=async(interviewId)=>{
+    const response=await api.get(`/api/interview/report/${interviewId}`)
+    return response.data
+}
