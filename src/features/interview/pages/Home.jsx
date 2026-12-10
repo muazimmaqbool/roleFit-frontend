@@ -2,6 +2,8 @@ import React, { useRef, useState } from "react";
 import "../style/home.scss";
 import { MdWork } from "react-icons/md";
 import { IoPersonSharp } from "react-icons/io5";
+import { FiUploadCloud } from "react-icons/fi";
+import { FaBahai } from "react-icons/fa";
 const Home = () => {
   // const { loading, generateReport,reports } = useInterview()
   const [jobDescription, setJobDescription] = useState("");
@@ -55,30 +57,14 @@ const Home = () => {
             <div className="upload-section">
               <label className="section-label">
                 Upload Resume
-                <span className="badge badge--best">Best Results</span>
+                <span className="badge badge--required">Required</span>
               </label>
               <label className="dropzone" htmlFor="resume">
-                <span className="dropzone__icon">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <polyline points="16 16 12 12 8 16" />
-                    <line x1="12" y1="12" x2="12" y2="21" />
-                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
-                  </svg>
-                </span>
+                <FiUploadCloud fontSize="2rem" color="#ff2d78"/>
                 <p className="dropzone__title">
                   Click to upload or drag &amp; drop
                 </p>
-                <p className="dropzone__subtitle">PDF or DOCX (Max 5MB)</p>
+                <p className="dropzone__subtitle">PDF or DOCX (Max 3MB)</p>
                 <input
                   ref={resumeInputRef}
                   hidden
@@ -113,33 +99,6 @@ const Home = () => {
 
             {/* Info Box */}
             <div className="info-box">
-              <span className="info-box__icon">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <line
-                    x1="12"
-                    y1="8"
-                    x2="12"
-                    y2="12"
-                    stroke="#1a1f27"
-                    strokeWidth="2"
-                  />
-                  <line
-                    x1="12"
-                    y1="16"
-                    x2="12.01"
-                    y2="16"
-                    stroke="#1a1f27"
-                    strokeWidth="2"
-                  />
-                </svg>
-              </span>
               <p>
                 Either a <strong>Resume</strong> or a{" "}
                 <strong>Self Description</strong> is required to generate a
@@ -158,15 +117,7 @@ const Home = () => {
             //onClick={handleGenerateReport}
             className="generate-btn"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" />
-            </svg>
+            <FaBahai/>
             Generate My Interview Strategy
           </button>
         </div>
