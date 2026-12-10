@@ -58,3 +58,9 @@
         [this contains ui where user can added: resume, job description, and self description]
 
 20-> added 'home.scss' file inside 'style' folder
+
+21-> added 'Interview.jsx' file inside 'pages' folder
+        [will contain generated interview report]
+
+22-> added 'interview.scss' file inside 'style' folder
+        [will conatain styling for Interview.jsx file]
