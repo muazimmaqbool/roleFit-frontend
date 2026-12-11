@@ -138,7 +138,7 @@
       width: 100%;
       justify-content: center;
       border-top: 1px solid #273449;
-      padding-top: 10px;
+      padding-top: 2px;
     }
   }
 }
@@ -147,7 +147,8 @@
 @media (max-width: 480px) {
   .app-header {
     .header-container {
-      padding: 12px 14px;
+      padding-inline:14px;
+      padding-block: 10px 8px;
       gap: 12px;
     }
 
@@ -168,8 +169,8 @@
     }
 
     .logout-btn {
-      padding: 9px 11px;
-      font-size: 12px;
+      padding: 9px;
+      font-size: 10px;
       gap: 6px;
     }
 
@@ -177,11 +178,12 @@
       justify-content: space-between;
       gap: 3px;
       overflow-x: auto;
+      
 
       .header-link {
-        padding: 8px 5px;
+        padding: 5px;
         gap: 5px;
-        font-size: 11px;
+        font-size: 10px;
 
         .external-icon {
           display: none;
