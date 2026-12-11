@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate, Link } from "react-router";
 import "../style/auth.form.scss";
 import { useAuth } from "../hooks/useAuth";
@@ -12,15 +12,8 @@ const Register = () => {
   const [showPassword, setshowPassword] = useState(false);
   const [showConfirmPassword, setshowConfirmPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  // console.log("errorMessage:",errorMessage)
   const navigate = useNavigate();
-
-  useEffect(()=>{
-    if(password && confirmPassword && password !== confirmPassword){
-      setErrorMessage("Passwords do not match");
-    }else{
-      setErrorMessage("");
-    }
-  },[password, confirmPassword])
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,14 +21,25 @@ const Register = () => {
       setErrorMessage("Please fill in all fields");
       return;
     }
+    if (password !== confirmPassword) {
+      setErrorMessage("Passwords do not match");
+      return;
+    }
 
     setErrorMessage("");
-    await handleRegister({ username, email, password });
-    navigate("/");
+
+    const isSuccess = await handleRegister({ username, email, password });
+    if (!isSuccess) {
+      setErrorMessage("Registration failed. Please try again.");
+      return;
+    }
+
     setusername("");
     setEmail("");
     setPassword("");
     setconfirmPassword("");
+
+    navigate("/");
   };
   if (loading) {
     return (
@@ -52,6 +56,7 @@ const Register = () => {
           <div className="input-group">
             <label htmlFor="username">Username</label>
             <input
+              value={username}
               onChange={(e) => {
                 setusername(e.target.value);
               }}
@@ -64,6 +69,7 @@ const Register = () => {
           <div className="input-group">
             <label htmlFor="email">Email</label>
             <input
+              value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
               }}
@@ -77,6 +83,7 @@ const Register = () => {
             <label htmlFor="password">Password</label>
             <div className="password-input">
               <input
+                value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
                 }}
@@ -102,6 +109,7 @@ const Register = () => {
             <label htmlFor="confirm-password">Confirm Password</label>
             <div className="password-input">
               <input
+                value={confirmPassword}
                 onChange={(e) => {
                   setconfirmPassword(e.target.value);
                 }}
