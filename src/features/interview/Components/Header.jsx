@@ -82,7 +82,7 @@ const Header = () => {
         </nav>
 
         {/* Logout */}
-       {!user &&  <button className="logout-btn" onClick={logoutUserFunction} type="button">
+       {user &&  <button className="logout-btn" onClick={logoutUserFunction} type="button">
           <LuLogOut size={17} />
           <span>Logout</span>
         </button>}
