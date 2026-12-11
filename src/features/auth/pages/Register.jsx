@@ -19,7 +19,7 @@ const Register = () => {
       alert("Passwords do not match");
       return;
     }
-    await handleRegister({ username, email, password });
+    await handleRegister({ username, email,confirmPassword });
     navigate("/");
   };
   if (loading) {
@@ -108,7 +108,7 @@ const Register = () => {
               )}
             </div>
           </div>
-          <button className="button primary-button">Register</button>
+          <button disabled={username==="" || email==="" || password==="" || confirmPassword==="" } className="button primary-button">Register</button>
         </form>
         <p>
           Already have an account? <Link to={"/login"}>Login</Link>{" "}
