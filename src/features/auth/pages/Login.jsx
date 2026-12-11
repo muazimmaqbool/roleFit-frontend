@@ -22,7 +22,11 @@ const Login = () => {
       return;
     }
     setErrorMessage("");
-    await handleLogin({ email, password });
+    const isSuccess = await handleLogin({ email, password });
+    if (!isSuccess) {
+      setErrorMessage("Login failed. Please try again.");
+      return;
+    }
     navigate("/");
     
     setEmail("");

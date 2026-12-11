@@ -23,8 +23,10 @@ export const useAuth = () => {
       const data = await login({ email, password });
       // console.log("login data received:", data);
       setuser(data.user);
+      return true
     } catch (err) {
       console.log("handleLogin error:", err);
+      return false
     } finally {
       setloading(false);
     }
