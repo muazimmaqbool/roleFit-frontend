@@ -39,8 +39,27 @@ main {
     color: #0388e1d3;
     text-decoration: none;
   }
-  a:hover{
-    color:#0388e1;
+  a:hover {
+    color: #0388e1;
     transition: 0.3s ease;
+  }
+
+  .password-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .password-input input {
+    width: 100%;
+    padding-right: 40px;
+  }
+
+  .password-eye {
+    position: absolute;
+    right: 12px;
+    cursor: pointer;
+    color: #777;
+    font-size: 18px;
   }
 }
