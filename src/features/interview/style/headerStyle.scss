@@ -8,9 +8,9 @@
 
   .header-container {
     max-width: 1200px;
-    min-height: 72px;
+    // min-height: px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0.75rem ;
 
     display: flex;
     align-items: center;
@@ -123,9 +123,10 @@
 @media (max-width: 768px) {
   .app-header {
     .header-container {
-      padding: 12px 20px;
+      padding: 10px 20px;
       flex-wrap: wrap;
       gap: 14px;
+      
     }
 
     .header-profile {
