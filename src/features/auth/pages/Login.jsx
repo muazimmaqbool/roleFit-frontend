@@ -13,7 +13,7 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [showPassword, setshowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  console.log("errorMessage:", errorMessage);
+  // console.log("errorMessage:", errorMessage);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
