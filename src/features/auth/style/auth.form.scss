@@ -12,6 +12,7 @@ main {
   padding: 24px;
 }
 
+
 .form-container {
   width: 100%;
   max-width: 420px;
@@ -57,8 +58,14 @@ main {
         border-color: #2563eb;
       }
     }
+   
+    
   }
-
+ .error-message {
+      color: red;
+      font-size: 13px;
+      margin-top: -10px;
+    }
   .password-input {
     position: relative;
     display: flex;

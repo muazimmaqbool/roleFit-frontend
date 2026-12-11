@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router";
-import "../auth.form.scss";
+import "../style/auth.form.scss"
 import { useAuth } from "../hooks/useAuth";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 
@@ -12,11 +12,21 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setshowPassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  console.log("errorMessage:", errorMessage);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!email || !password) {
+      setErrorMessage("Please fill email and password fields");
+      return;
+    }
+    setErrorMessage("");
     await handleLogin({ email, password });
     navigate("/");
+    
+    setEmail("");
+    setPassword("");
   };
 
   if (loading) {
@@ -60,7 +70,8 @@ const Login = () => {
               )}
             </div>
           </div>
-          <button className="button primary-button">Login</button>
+          <button disabled={loading}  className="button primary-button">Login</button>
+          {errorMessage && <p className="error-message">{errorMessage}</p>}
         </form>
         <p>
           Don't have an account? <Link to={"/register"}>Register</Link>{" "}
