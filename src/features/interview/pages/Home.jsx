@@ -64,7 +64,6 @@ const Home = () => {
               }}
               className="panel__textarea"
               placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer at Google requires proficiency in React, TypeScript, and large-scale system design...'`}
-              maxLength={5000}
             />
             <div className="char-counter">{jobDescription.length} chars</div>
           </div>
@@ -126,7 +125,7 @@ const Home = () => {
             {/* Info Box */}
             <div className="info-box">
               <p>
-                Either a <strong>Resume</strong> or a{" "}
+                A <strong>Resume</strong> and a{" "}
                 <strong>Self Description</strong> is required to generate a
                 personalized plan.
               </p>
