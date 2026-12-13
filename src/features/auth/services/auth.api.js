@@ -1,15 +1,15 @@
-import axios from "axios"
+import axios from "axios";
 
 // axios.create() is used to create a custom Axios instance with predefined configuration.
 // instead of writing the complete URL and configuration every time you make an API request,
 // you configure them once using axios.create().
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL_LOCAL,
+  //baseURL: import.meta.env.VITE_API_URL_LOCAL, //locally
+  baseURL: import.meta.env.VITE_API_URL_PROD,
   withCredentials: true,
   //by default axios doesn't give cookies access to server, so we made withCredentials:true
   //now server can read and set data in cookies
 });
-
 
 //these all four functions/api calls are used inside useAuth.js hook
 export async function register({ username, email, password }) {
@@ -57,4 +57,3 @@ export async function getMe() {
     console.log("error while get-me api", err);
   }
 }
-
