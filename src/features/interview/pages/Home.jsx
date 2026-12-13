@@ -11,6 +11,7 @@ const Home = () => {
   const [jobDescription, setJobDescription] = useState("");
   const [selfDescription, setSelfDescription] = useState("");
   const resumeInputRef = useRef();
+  // console.log("resumeInputRef.current:", resumeInputRef.current);
   const navigate = useNavigate();
 
   const handleGenerateReport = async () => {
@@ -65,7 +66,7 @@ const Home = () => {
               placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer at Google requires proficiency in React, TypeScript, and large-scale system design...'`}
               maxLength={5000}
             />
-            <div className="char-counter">0 / 5000 chars</div>
+            <div className="char-counter">{jobDescription.length} chars</div>
           </div>
 
           {/* Vertical Divider */}
@@ -87,7 +88,7 @@ const Home = () => {
               <label className="dropzone" htmlFor="resume">
                 <FiUploadCloud fontSize="2rem" color="#ff2d78" />
                 <p className="dropzone__title">
-                  Click to upload or drag &amp; drop
+                  {resumeInputRef.current ? resumeInputRef?.current?.files[0]?.name : "Click to upload or drag &amp; drop"}
                 </p>
                 <p className="dropzone__subtitle">PDF or DOCX (Max 3MB)</p>
                 <input
@@ -103,7 +104,7 @@ const Home = () => {
 
             {/* OR Divider */}
             <div className="or-divider">
-              <span>OR</span>
+              <span>self description is optional</span>
             </div>
 
             {/* Quick Self-Description */}
