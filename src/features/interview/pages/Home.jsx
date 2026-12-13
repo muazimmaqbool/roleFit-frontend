@@ -35,6 +35,17 @@ const Home = () => {
     );
   }
 
+  const formatDate = (date) => {
+  return new Date(date).toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).replace(",", "");
+};
+
+// console.log(formatDate("2026-12-13T10:06:10.971Z"));
+// 13 Dec 2026
+
   return (
     <div className="home-page">
       {/* Page Header */}
@@ -158,7 +169,7 @@ const Home = () => {
               >
                 <h3>{report.title || "Untitled Position"}</h3>
                 <p className="report-meta">
-                  Generated on {new Date(report.createdAt).toLocaleDateString()}
+                  Generated on {formatDate(report.createdAt)}
                 </p>
                 <p
                   className={`match-score ${report.matchScore >= 80 ? "score--high" : report.matchScore >= 60 ? "score--mid" : "score--low"}`}
