@@ -150,7 +150,7 @@ const Interview = () => {
               <button
                 key={item.id}
                 className={`interview-nav__item ${activeNav === item.id ? "interview-nav__item--active" : ""}`}
-                onClick={() => setActiveNav(item.id)}
+                onClick={() => {setActiveNav(item.id);setIsMenuOpen(false)}}
               >
                 <span className="interview-nav__icon">{item.icon}</span>
                 {item.label}
