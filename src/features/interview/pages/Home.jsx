@@ -45,7 +45,6 @@ const Home = () => {
 
 // console.log(formatDate("2026-12-13T10:06:10.971Z"));
 // 13 Dec 2026
-
   return (
     <div className="home-page">
       {/* Page Header */}
@@ -172,7 +171,8 @@ const Home = () => {
                   Generated on {formatDate(report.createdAt)}
                 </p>
                 <p
-                  className={`match-score ${report.matchScore >= 80 ? "score--high" : report.matchScore >= 60 ? "score--mid" : "score--low"}`}
+                  className={`match-score  `}
+                  style={{color:`${report.matchScore >= 80 ? "#3fb950" : report.matchScore >= 60 ? "#f5a623" : "#ff4d4d"}`}}
                 >
                   Match Score: {report.matchScore}%
                 </p>
