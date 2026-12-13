@@ -270,7 +270,7 @@ $font-stack:
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  textarea{
+  textarea {
     min-height: 150px;
   }
 }
@@ -328,6 +328,16 @@ $font-stack:
   &:active {
     transform: scale(0.98);
   }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 .recent-reports {
@@ -342,7 +352,6 @@ $font-stack:
     gap: 0.75rem;
     flex-wrap: wrap;
 
-
     .report-item {
       background-color: $bg-card;
       border: 1px solid $border-color;
@@ -354,7 +363,7 @@ $font-stack:
       gap: 0.5rem;
       cursor: pointer;
       flex-shrink: 0;
-      min-width:200px;
+      min-width: 200px;
 
       .match-score {
         font-size: 0.8rem;

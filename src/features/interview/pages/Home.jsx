@@ -36,6 +36,8 @@ const Home = () => {
     );
   }
 
+  const isFormInvalid = !resumeFile || !jobDescription.trim();
+
   const formatDate = (date) => {
     return new Date(date)
       .toLocaleDateString("en-GB", {
@@ -147,7 +149,7 @@ const Home = () => {
         {/* Card Footer */}
         <div className="interview-card__footer">
           <span className="footer-info">AI-Powered Strategy Generation</span>
-          <button onClick={handleGenerateReport} className="generate-btn">
+          <button disabled={isFormInvalid || loading} onClick={handleGenerateReport} className="generate-btn">
             <FaBahai />
             Generate My Interview Strategy
           </button>
