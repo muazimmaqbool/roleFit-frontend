@@ -477,3 +477,202 @@ $severity-low: #3fb950;
         border-color: rgba($severity-low, 0.25);
     }
 }
+.mobile-header {
+  display: none;
+}
+
+// Mobile Navigation Overlay
+.mobile-nav-overlay {
+  display: none;
+}
+// Mobile Header
+.mobile-header {
+  display: none;
+}
+
+// Mobile Navigation Overlay
+.mobile-nav-overlay {
+  display: none;
+}
+.interview-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.interview-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.interview-sidebar {
+  flex-shrink: 0;
+}
+
+@media screen and (max-width: 768px) {
+  .interview-page {
+    padding: 1rem;
+    min-height: 100vh;
+  }
+
+  .interview-layout {
+    display: flex;
+     min-height: 100vh;
+    flex-direction: column;
+    width: 100%;
+   
+    position: relative;
+    padding: 0;
+  }
+
+  // Mobile Header
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    // background: $bg-card;
+    border-bottom: 1px solid $border-color;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    h2 {
+      font-size: 1rem;
+      color: $text-primary;
+      margin: 0;
+    }
+
+    .hamburger-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: $text-primary;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+  }
+
+  // Left Navigation Sidebar
+  .interview-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 270px;
+    max-width: 80%;
+    height: 100dvh;
+
+    background: $bg-card;
+    border-right: 1px solid $border-color;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 1.5rem 1rem;
+
+    z-index: 200;
+
+    transform: translateX(-100%);
+    visibility: hidden;
+
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s ease;
+
+    &--open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .nav-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .button {
+      width: 100%;
+    }
+  }
+
+  // Background Overlay
+  .mobile-nav-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    z-index: 150;
+  }
+
+  // Hide Desktop Dividers
+  .interview-divider {
+    display: none;
+  }
+
+  // Main Content
+  .interview-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 1.25rem 1rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  // Right Sidebar moves to bottom
+  .interview-sidebar {
+    width: 100%;
+    max-width: 100%;
+    order: 3;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    padding: 1.25rem 1rem;
+    border-top: 1px solid $border-color;
+    border-left: none;
+
+    .match-score,
+    .skill-gaps {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .sidebar-divider {
+      display: none;
+    }
+  }
+}
+
+// Small Mobile Screens
+@media screen and (max-width: 480px) {
+  .mobile-header {
+    h2 {
+      font-size: 0.9rem;
+    }
+  }
+
+  .interview-content {
+    padding: 1rem 0.75rem;
+
+    .content-header {
+      h2 {
+        font-size: 1.15rem;
+      }
+    }
+  }
+
+  .interview-sidebar {
+    grid-template-columns: 1fr;
+
+    .match-score {
+      padding: 1rem;
+    }
+  }
+}

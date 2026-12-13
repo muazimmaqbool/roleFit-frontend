@@ -5,30 +5,24 @@ import { useInterview } from "../hooks/useInterview";
 import { FaCode } from "react-icons/fa";
 import { LuBotMessageSquare } from "react-icons/lu";
 import { FaSquareArrowUpRight } from "react-icons/fa6";
-import { IoArrowBack} from "react-icons/io5";
+import { IoArrowBack } from "react-icons/io5";
+import { FiMenu, FiX } from "react-icons/fi";
 
 const NAV_ITEMS = [
   {
     id: "technical",
     label: "Technical Questions",
-    icon: (
-      <FaCode/>
-    ),
+    icon: <FaCode />,
   },
   {
     id: "behavioral",
     label: "Behavioral Questions",
-    icon: (
-      <LuBotMessageSquare/>
-    ),
+    icon: <LuBotMessageSquare />,
   },
   {
     id: "roadmap",
     label: "Road Map",
-    icon: (
-     <FaSquareArrowUpRight/>
-
-    ),
+    icon: <FaSquareArrowUpRight />,
   },
 ];
 
@@ -97,9 +91,10 @@ const RoadMapDay = ({ day }) => (
 //Used to display the interview report
 const Interview = () => {
   const [activeNav, setActiveNav] = useState("technical");
-  const { report, getReportById, loading,getResumePdf } = useInterview();
+  const { report, getReportById, loading, getResumePdf } = useInterview();
   const { interviewId } = useParams();
   const navigate = useNavigate();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     if (interviewId) {
@@ -124,17 +119,32 @@ const Interview = () => {
   return (
     <div className="interview-page">
       <div className="interview-layout">
+        {/* Mobile Header */}
+        <header className="mobile-header">
+          <button
+            className="hamburger-btn"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle navigation"
+          >
+            {isMenuOpen ? <FiX /> : <FiMenu />}
+          </button>
+
+          <h2>Interview Preparation</h2>
+        </header>
         {/* ── Left Nav ── */}
-        <nav className="interview-nav">
+        <nav
+          className={`interview-nav ${isMenuOpen ? "interview-nav--open" : ""}`}
+        >
           <div className="nav-content">
-             <button
-               
-                className="interview-nav__item  "
-                onClick={() => navigate("/")}
-              >
-                <span className="interview-nav__icon"><IoArrowBack /></span>
-                Home
-              </button>
+            <button
+              className="interview-nav__item  "
+              onClick={() => navigate("/")}
+            >
+              <span className="interview-nav__icon">
+                <IoArrowBack />
+              </span>
+              Home
+            </button>
             <p className="interview-nav__label">Sections</p>
             {NAV_ITEMS.map((item) => (
               <button
@@ -148,7 +158,9 @@ const Interview = () => {
             ))}
           </div>
           <button
-            onClick={() => { getResumePdf(interviewId) }}
+            onClick={() => {
+              getResumePdf(interviewId);
+            }}
             className="button primary-button"
           >
             <svg
@@ -163,6 +175,12 @@ const Interview = () => {
             Download Resume
           </button>
         </nav>
+        {isMenuOpen && (
+          <div
+            className="mobile-nav-overlay"
+            onClick={() => setIsMenuOpen(false)}
+          />
+        )}
 
         <div className="interview-divider" />
 
