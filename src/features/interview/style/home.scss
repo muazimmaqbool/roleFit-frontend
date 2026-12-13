@@ -391,3 +391,19 @@ $font-stack:
     }
   }
 }
+//for tablet screens:
+@media screen and (max-width: 768px) {
+}
+//for mobile screens:
+@media screen and (max-width: 480px) {
+  .page-header {
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  p {
+    font-size: 0.75rem;
+  }
+
+}
+}
