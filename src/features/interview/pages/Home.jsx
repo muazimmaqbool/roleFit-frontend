@@ -12,6 +12,7 @@ const Home = () => {
   const [selfDescription, setSelfDescription] = useState("");
   const resumeInputRef = useRef();
   // console.log("resumeInputRef.current:", resumeInputRef.current);
+  const [resumeFile, setResumeFile] = useState(null);
   const navigate = useNavigate();
 
   const handleGenerateReport = async () => {
@@ -36,15 +37,17 @@ const Home = () => {
   }
 
   const formatDate = (date) => {
-  return new Date(date).toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).replace(",", "");
-};
+    return new Date(date)
+      .toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      })
+      .replace(",", "");
+  };
 
-// console.log(formatDate("2026-12-13T10:06:10.971Z"));
-// 13 Dec 2026
+  // console.log(formatDate("2026-12-13T10:06:10.971Z"));
+  // 13 Dec 2026
   return (
     <div className="home-page">
       {/* Page Header */}
@@ -53,8 +56,8 @@ const Home = () => {
           Create Your Custom <span className="highlight">Interview Plan</span>
         </h1>
         <p>
-          Let our AI analyze the job requirements and your unique profile to
-          build a winning strategy.
+          Let AI analyze the job requirements and your unique profile to build a
+          winning strategy.
         </p>
       </header>
 
@@ -83,11 +86,6 @@ const Home = () => {
 
           {/* Right Panel - Profile */}
           <div className="panel panel--right">
-            <div className="panel__header">
-              <IoPersonSharp fontSize="1.25rem" color="#ff2d78" />
-              <h2>Your Profile</h2>
-            </div>
-
             {/* Upload Resume */}
             <div className="upload-section">
               <label className="section-label">
@@ -97,7 +95,9 @@ const Home = () => {
               <label className="dropzone" htmlFor="resume">
                 <FiUploadCloud fontSize="2rem" color="#ff2d78" />
                 <p className="dropzone__title">
-                  {resumeInputRef.current ? resumeInputRef?.current?.files[0]?.name : "Click to upload or drag &amp; drop"}
+                  {resumeFile
+                    ? resumeFile.name
+                    : "Click to upload or drag & drop"}
                 </p>
                 <p className="dropzone__subtitle">PDF or DOCX (Max 3MB)</p>
                 <input
@@ -107,6 +107,7 @@ const Home = () => {
                   id="resume"
                   name="resume"
                   accept=".pdf,.docx"
+                  onChange={(e) => setResumeFile(e.target.files[0] || null)}
                 />
               </label>
             </div>
@@ -145,9 +146,7 @@ const Home = () => {
 
         {/* Card Footer */}
         <div className="interview-card__footer">
-          <span className="footer-info">
-            AI-Powered Strategy Generation &bull; Approx 30s
-          </span>
+          <span className="footer-info">AI-Powered Strategy Generation</span>
           <button onClick={handleGenerateReport} className="generate-btn">
             <FaBahai />
             Generate My Interview Strategy
@@ -172,7 +171,9 @@ const Home = () => {
                 </p>
                 <p
                   className={`match-score  `}
-                  style={{color:`${report.matchScore >= 80 ? "#3fb950" : report.matchScore >= 60 ? "#f5a623" : "#ff4d4d"}`}}
+                  style={{
+                    color: `${report.matchScore >= 80 ? "#3fb950" : report.matchScore >= 60 ? "#f5a623" : "#ff4d4d"}`,
+                  }}
                 >
                   Match Score: {report.matchScore}%
                 </p>
