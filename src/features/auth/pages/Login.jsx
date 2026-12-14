@@ -36,7 +36,24 @@ const Login = () => {
   if (loading) {
     return (
       <main>
-        <h1>Loading.......</h1>
+        {loading && (
+        <div className="loading-overlay">
+          <div className="loading-card">
+            <div className="loader"></div>
+
+            <h2>Waking up the server...</h2>
+
+            <p>
+              Please be patient! Our server is waking up after a period of
+              inactivity.
+            </p>
+
+            <span>
+              This may take 30–60 seconds
+            </span>
+          </div>
+        </div>
+      )}
       </main>
     );
   }
