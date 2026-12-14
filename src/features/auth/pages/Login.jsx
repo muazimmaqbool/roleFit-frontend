@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router";
-import "../style/auth.form.scss"
+import "../style/auth.form.scss";
 import { useAuth } from "../hooks/useAuth";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 
@@ -22,13 +22,14 @@ const Login = () => {
       return;
     }
     setErrorMessage("");
-    const isSuccess = await handleLogin({ email, password });
-    if (!isSuccess) {
-      setErrorMessage("Login failed. Please try again.");
+    const result = await handleLogin({ email, password });
+
+    if (!result.success) {
+      setErrorMessage(result.message);
       return;
     }
     navigate("/");
-    
+
     setEmail("");
     setPassword("");
   };
@@ -37,23 +38,21 @@ const Login = () => {
     return (
       <main>
         {loading && (
-        <div className="loading-overlay">
-          <div className="loading-card">
-            <div className="loader"></div>
+          <div className="loading-overlay">
+            <div className="loading-card">
+              <div className="loader"></div>
 
-            <h2>Waking up the server...</h2>
+              <h2>Waking up the server...</h2>
 
-            <p>
-              Please be patient! Our server is waking up after a period of
-              inactivity.
-            </p>
+              <p>
+                Please be patient! Our server is waking up after a period of
+                inactivity.
+              </p>
 
-            <span>
-              This may take 30–60 seconds
-            </span>
+              <span>This may take 30–60 seconds</span>
+            </div>
           </div>
-        </div>
-      )}
+        )}
       </main>
     );
   }
@@ -65,6 +64,7 @@ const Login = () => {
           <div className="input-group">
             <label htmlFor="email">Email</label>
             <input
+              value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
               }}
@@ -78,6 +78,7 @@ const Login = () => {
             <label htmlFor="password">Password</label>
             <div className="password-input">
               <input
+                value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 type={showPassword ? "text" : "password"}
                 id="password"
@@ -85,13 +86,24 @@ const Login = () => {
                 placeholder="Enter password"
               />
               {showPassword ? (
-                <FaRegEyeSlash className="password-eye" onClick={()=>setshowPassword(false)}/>
+                <FaRegEyeSlash
+                  className="password-eye"
+                  onClick={() => setshowPassword(false)}
+                />
               ) : (
-                <FaRegEye className="password-eye"  onClick={()=>setshowPassword(true)}/>
+                <FaRegEye
+                  className="password-eye"
+                  onClick={() => setshowPassword(true)}
+                />
               )}
             </div>
           </div>
-          <button disabled={loading}  className="button primary-button">Login</button>
+          <button
+            disabled={loading || email === "" || password === ""}
+            className="button primary-button"
+          >
+            Login
+          </button>
           {errorMessage && <p className="error-message">{errorMessage}</p>}
         </form>
         <p>

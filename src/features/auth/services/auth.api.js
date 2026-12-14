@@ -32,9 +32,20 @@ export async function login({ email, password }) {
       password,
     });
 
-    return response.data;
+    return {
+      success: true,
+      data: response.data,
+    };
+
   } catch (err) {
-    console.log("error while login", err);
+    console.log("Login error:", err);
+
+    return {
+      success: false,
+      message:
+        err.response?.data?.message ||
+        "Something went wrong. Please try again.",
+    };
   }
 }
 

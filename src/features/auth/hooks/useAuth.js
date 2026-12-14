@@ -10,23 +10,32 @@ import { AuthContext } from "../auth.context";
 export const useAuth = () => {
   const context = useContext(AuthContext);
 
-   if (!context) {
-        throw new Error("useAuth must be used within an AuthProvider")
-    }
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
 
   const { user, setuser, loading, setloading } = context;
 
   //used inside Login.jsx function
   const handleLogin = async ({ email, password }) => {
     setloading(true);
+
     try {
-      const data = await login({ email, password });
-      // console.log("login data received:", data);
-      setuser(data.user);
-      return true
-    } catch (err) {
-      console.log("handleLogin error:", err);
-      return false
+      const result = await login({ email, password });
+
+      if (!result.success) {
+        return result;
+      }
+
+      // Your existing authentication logic
+      setuser(result.data.user);
+
+      return result;
+    } catch (error) {
+      return {
+        success: false,
+        message: "Something went wrong. Please try again.",
+      };
     } finally {
       setloading(false);
     }
@@ -42,7 +51,7 @@ export const useAuth = () => {
       return true;
     } catch (err) {
       console.log("handleRegister error:", err);
-      return false
+      return false;
     } finally {
       setloading(false);
     }
