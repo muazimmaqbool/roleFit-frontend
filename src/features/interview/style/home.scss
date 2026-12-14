@@ -395,15 +395,45 @@ $font-stack:
 @media screen and (max-width: 768px) {
 }
 //for mobile screens:
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 500px) {
   .page-header {
-  h1 {
-    font-size: 1.6rem;
-    font-weight: 700;
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    p {
+      font-size: 0.75rem;
+    }
   }
-  p {
-    font-size: 0.75rem;
-  }
+  .interview-card {
+    // width: 100%;
+    // max-width: 1000px;
+    // background-color: $bg-card;
+    // border: 1px solid $border-color;
+    // border-radius: 1rem;
+    // overflow: hidden;
 
-}
+    &__body {
+      display: flex;
+      flex-direction: column;
+      min-height: 520px;
+    }
+
+    &__footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap:1rem;
+
+      .footer-info {
+        font-size: 0.8rem;
+        color: $text-muted;
+      }
+    }
+  }
+  .panel{
+     &__textarea {
+    min-height: 150px;
+  }
+  }
 }
