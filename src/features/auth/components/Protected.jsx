@@ -6,11 +6,24 @@ import { Navigate } from "react-router";
 //used inside app.routes.jsx file to protect the routes that require authentication
 const Protected = ({ children }) => {
   const { loading, user } = useAuth();
-//   console.log("user inside Protected.jsx:", user);
+  // console.log("user inside Protected.jsx:", user);
   if (loading) {
     return (
       <main>
-        <h1>Loading.......</h1>
+        {user ? <h1>Loading...</h1>: <div className="loading-overlay">
+            <div className="loading-card">
+              <div className="loader"></div>
+
+              <h2>Waking up the server...</h2>
+
+              <p>
+                Please be patient! Our server is waking up after a period of
+                inactivity.
+              </p>
+
+              <span>This may take 30–60 seconds</span>
+            </div>
+          </div>}
       </main>
     );
   }
